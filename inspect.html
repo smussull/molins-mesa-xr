@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Molins Inspector Vistas</title>
+  <style>
+    body { margin: 0; background: #2a2523; font: 14px Arial, sans-serif; color: #fff; }
+    nav { position: sticky; top: 0; background: #003E39; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+    nav button { background: transparent; color: #fff; border: 1px solid #00CBBF; border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+    canvas { display: block; width: 100%; height: auto; margin: 12px 0; background: #3a3431; }
+  </style>
+  <script src="vendor/geo/topojson-client.min.js"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+  <nav id="nav"></nav>
+  <canvas id="c" width="3072" height="1300"></canvas>
+  <script type="module">
+    // Herramienta de revisión: pinta cada vista de la pantalla holográfica en 2D.
+    import { loadFonts } from './js/brand.js';
+    import { loadWorld } from './js/draw.js';
+    import { renderView, preloadScreenAssets } from './js/screenViews.js';
+    import { HOME_TOPICS } from './js/content.js';
+    await Promise.all([loadFonts(), loadWorld(), preloadScreenAssets()]);
+    const views = {
+      hero: { type: 'hero' }, bizOverview: { type: 'bizOverview' },
+      ...Object.fromEntries(HOME_TOPICS.filter((t) => t.view.type !== 'bizOverview').map((t) => [t.id, t.view])),
+      purpose: { type: 'purpose' }, timeline: { type: 'timeline', index: 1 }, values: { type: 'values', index: 2 },
+      cemento: { type: 'business', biz: 'cemento' }, prefab: { type: 'business', biz: 'prefabricados' }, paisaje: { type: 'business', biz: 'paisaje' },
+      ops: { type: 'opsOverview' }, mexico: { type: 'country', country: 'MX', title: 'Moctezuma', img: 'pais_mexico' },
+      brasil: { type: 'country', country: 'BR', title: 'Supremo Secil Cimento' },
+      presence: { type: 'presence', filter: 'all' }, presenceES: { type: 'presence', filter: 'hormigon', country: 'ES' },
+    };
+    const ctx = document.getElementById('c').getContext('2d');
+    const nav = document.getElementById('nav');
+    for (const k of Object.keys(views)) {
+      const b = document.createElement('button'); b.textContent = k;
+      b.onclick = () => { location.hash = k; show(k); };
+      nav.append(b);
+    }
+    async function show(k) { await renderView(ctx, views[k] || views.hero); document.title = 'Molins Inspector Vistas'; window.__done = k; }
+    show(location.hash.slice(1) || 'hero');
+  </script>
+</body>
+</html>

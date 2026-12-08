@@ -1,0 +1,36 @@
+@font-face { font-family: 'Be Vietnam Pro'; src: url(../assets/fonts/BeVietnamPro-Regular.otf); font-weight: 400; }
+@font-face { font-family: 'Be Vietnam Pro'; src: url(../assets/fonts/BeVietnamPro-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: 'Be Vietnam Pro'; src: url(../assets/fonts/BeVietnamPro-Bold.otf); font-weight: 700; }
+
+:root {
+  --green: #003E39; --land: #00CBBF; --sky: #22ABF8; --cloud: #F1F9F8; --cloud2: #E0E8E7; --grey: #5E7472;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #231e1c; color: var(--green); font-family: 'Be Vietnam Pro', Arial, sans-serif; overflow: hidden; }
+#stage, #stage canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#landing {
+  position: fixed; inset: 0; display: grid; place-items: center; padding: 16px;
+  background: var(--cloud); transition: opacity .5s ease; z-index: 2;
+}
+#landing.hidden { opacity: 0; pointer-events: none; }
+.card { width: min(720px, 100%); }
+.logo { width: 180px; height: auto; display: block; margin-bottom: 48px; }
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; font-size: 13px; color: var(--land); margin: 0 0 12px; }
+h1 { font-size: clamp(30px, 6vw, 54px); line-height: 1.08; margin: 0 0 20px; font-weight: 700; }
+h1 span { color: var(--land); }
+.lead { font-size: 18px; line-height: 1.5; color: var(--grey); margin: 0 0 32px; max-width: 560px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--cloud2); padding-top: 28px; }
+button {
+  font: 600 16px 'Be Vietnam Pro', Arial, sans-serif; padding: 16px 28px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--green); background: transparent; color: var(--green);
+}
+button.primary { background: var(--green); color: #fff; }
+button:disabled { opacity: .35; cursor: not-allowed; }
+button:not(:disabled):hover { background: var(--land); border-color: var(--land); color: var(--green); }
+.status { font-size: 14px; color: var(--grey); min-height: 20px; margin: 16px 0 28px; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid var(--cloud2); padding-top: 20px; counter-reset: s; }
+.steps li { font-size: 14px; line-height: 1.45; color: var(--grey); counter-increment: s; }
+.steps li::before { content: '0' counter(s); display: block; font-weight: 600; color: var(--land); margin-bottom: 6px; }
+.steps b { color: var(--green); }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .logo { margin-bottom: 28px; } }

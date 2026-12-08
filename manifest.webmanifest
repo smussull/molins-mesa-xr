@@ -1,0 +1,16 @@
+{
+  "name": "Molins · Mesa interactiva MR",
+  "short_name": "Molins MR",
+  "description": "Mesa interactiva de realidad mixta para Meta Quest 3: Molins, sus negocios y su presencia internacional",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#003E39",
+  "theme_color": "#003E39",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

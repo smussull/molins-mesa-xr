@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Molins Mesa Interactiva</title>
+  <meta name="description" content="Interactivo de realidad mixta para Meta Quest 3: conoce Molins, sus negocios y su presencia internacional.">
+  <meta name="theme-color" content="#003E39">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/geo/topojson-client.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+  <section id="landing">
+    <div class="card">
+      <img class="logo" src="assets/logos/logo_color.png" alt="Molins">
+      <p class="kicker">Experiencia interactiva · Realidad mixta</p>
+      <h1>Construimos el presente.<br><span>Impulsamos el futuro.</span></h1>
+      <p class="lead">Descubre Molins, sus seis negocios y su presencia en 19 países desde una mesa interactiva con pantalla holográfica.</p>
+      <div class="actions">
+        <button id="btn-xr" class="primary" disabled>Entrar en realidad mixta</button>
+        <button id="btn-desktop">Vista previa en escritorio</button>
+      </div>
+      <p id="status" class="status">Cargando…</p>
+      <p id="offline" class="status"></p>
+      <ol class="steps">
+        <li><b>Escanea</b> tu espacio: paredes, suelo y muebles.</li>
+        <li><b>Coloca</b> la mesa donde quepa sin chocar.</li>
+        <li><b>Explora</b> tocando la superficie de la mesa.</li>
+      </ol>
+    </div>
+  </section>
+  <script type="module" src="js/main.js"></script>
+  <script>
+    // Copia sin conexión en las gafas (no se activa en localhost para no cachear durante el desarrollo)
+    if ('serviceWorker' in navigator && (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.search.includes('sw'))) {
+      navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+        const n = document.getElementById('offline'); if (n) n.textContent = '✓ Disponible sin conexión';
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
